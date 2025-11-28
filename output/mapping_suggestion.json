@@ -1,0 +1,35 @@
+{
+  "input_fields": [
+    "$.SalesOrder",
+    "$.SalesOrder.OrderID",
+    "$.SalesOrder.OrderDate",
+    "$.SalesOrder.Customer",
+    "$.SalesOrder.Customer.CustomerID",
+    "$.SalesOrder.Customer.FirstName",
+    "$.SalesOrder.Customer.LastName",
+    "$.SalesOrder.Items",
+    "$.SalesOrder.Items[0].ProductCode",
+    "$.SalesOrder.Items[0].Description",
+    "$.SalesOrder.Items[0].Quantity",
+    "$.SalesOrder.Items[0].UnitPrice",
+    "$.SalesOrder.TotalAmount"
+  ],
+  "output_fields": [
+    "$.Order",
+    "$.Order.OrderNumber",
+    "$.Order.CreationDate",
+    "$.Order.CreationTime",
+    "$.Order.CustomerInfo",
+    "$.Order.CustomerInfo.ID",
+    "$.Order.CustomerInfo.FullName",
+    "$.Order.LineItems",
+    "$.Order.LineItems[0].Position",
+    "$.Order.LineItems[0].Material",
+    "$.Order.LineItems[0].MaterialDescription",
+    "$.Order.LineItems[0].OrderQuantity",
+    "$.Order.LineItems[0].NetPrice",
+    "$.Order.TotalAmount"
+  ],
+  "mapping_suggestion": "SAP CPI MESSAGE MAPPING SUGGESTIONS (Rule-Based)\n================================================================================\n\n1. FIELD MAPPINGS\n--------------------------------------------------------------------------------\n1. $.Order = $.SalesOrder.OrderID\n2. $.Order.OrderNumber = $.SalesOrder.OrderDate\n3. $.Order.CreationDate = $.SalesOrder.Items[0].Description\n4. $.Order.CreationTime = $.SalesOrder.Items[0].Description\n5. $.Order.CustomerInfo = $.SalesOrder.Customer.CustomerID\n6. $.Order.CustomerInfo.ID = $.SalesOrder.OrderID\n7. $.Order.CustomerInfo.FullName = $.SalesOrder.Customer.LastName\n8. $.Order.LineItems = $.SalesOrder.Items\n9. $.Order.LineItems[0].Position = $.SalesOrder.Items[0].Description\n10. $.Order.LineItems[0].Material = $.SalesOrder.Customer.CustomerID\n\n2. GROOVY SCRIPT TEMPLATE\n--------------------------------------------------------------------------------\ndef Message processData(Message message) {\n    def body = message.getBody(String)\n    def input = new groovy.json.JsonSlurper().parseText(body)\n    def output = [:]\n    \n    // Add your mappings here\n    \n    message.setBody(groovy.json.JsonOutput.toJson(output))\n    return message\n}",
+  "model_used": "rule-based"
+}
